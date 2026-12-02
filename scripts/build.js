@@ -83,14 +83,14 @@ async function build() {
 
   for (const folder of folders) {
     const folderPath = `${folder.slug}/`;
+    const printSheets = [];
     for (const song of folder.songs) {
       const songPath = `${folder.slug}/${song.slug}/`;
       const m = song.meta;
       searchIndex.push({ title: m.title, folder: folder.title, href: href(songPath) });
       const facts = [m.author && (/^(traditional|anonymous|unknown)\b/i.test(m.author) ? esc(m.author) : `By ${esc(m.author)}`), m.year && esc(m.year), m.style && esc(m.style)].filter(Boolean).join(' · ');
       const copyright = m.copyright ? `<p class="copyright">${esc(m.copyright)}</p>` : '';
-      const body = `
-<article class="song" data-key="${esc(m.key)}" data-id="${esc(songPath)}">
+      const head = `
   <div class="song-head">
     <div>
       <h1>${esc(m.title)}</h1>
@@ -98,7 +98,10 @@ async function build() {
       ${copyright}
     </div>
     <figure class="qr">${await qr(url(songPath))}<figcaption>Scan to open this song</figcaption></figure>
-  </div>
+  </div>`;
+      printSheets.push(`<article class="song print-song">${head}\n  <div class="sheet">\n${renderSongBody(song)}\n  </div>\n</article>`);
+      const body = `
+<article class="song" data-key="${esc(m.key)}" data-id="${esc(songPath)}">${head}
   <div class="toolbar" role="toolbar" aria-label="Song controls">
     <span class="group"><span class="label">Key</span>
       <button type="button" data-act="down" aria-label="Transpose down a half step">−</button>
@@ -135,21 +138,27 @@ ${renderSongBody(song)}
   <div>
     <h1>${esc(folder.title)}</h1>
     ${folder.description ? `<p class="facts">${esc(folder.description)}</p>` : ''}
-    <p><a href="${href(folderPath + 'qr-sheet/')}">Printable QR sheet for this folder</a></p>
+    <p><a href="${href(folderPath + 'print/')}">Print all songs</a> <span class="facts">(each song on its own page)</span></p>
   </div>
   <figure class="qr">${await qr(url(folderPath))}<figcaption>Scan to open this folder</figcaption></figure>
 </div>
 <ol class="song-list">${list}</ol>`,
     }));
 
-    const cards = [];
-    for (const s of folder.songs) {
-      cards.push(`<figure class="qr-card">${await qr(url(`${folder.slug}/${s.slug}/`))}<figcaption>${esc(s.meta.title)}</figcaption></figure>`);
-    }
-    write(folderPath + 'qr-sheet/index.html', page({
-      title: `${folder.title} QR codes`,
+    write(folderPath + 'print/index.html', page({
+      title: `${folder.title} (print)`,
       crumbs: [`<a href="${href(folderPath)}">${esc(folder.title)}</a>`],
-      body: `<h1>${esc(folder.title)}</h1><p class="facts noprint">Print this page and cut out the codes. Each one opens its song.</p><div class="qr-grid">${cards.join('\n')}</div>`,
+      body: `
+<div class="toolbar noprint" role="toolbar" aria-label="Print controls">
+  <span class="group">${folder.songs.length} songs, each on its own page</span>
+  <span class="group"><label><input type="checkbox" id="print-chords" checked> Chords</label></span>
+  <button type="button" id="print-all">Print all songs</button>
+</div>
+${printSheets.join('\n')}`,
+      script: `<script>
+document.getElementById('print-all').addEventListener('click', () => window.print());
+document.getElementById('print-chords').addEventListener('change', (e) => document.body.classList.toggle('no-chords', !e.target.checked));
+</script>`,
     }));
   }
 

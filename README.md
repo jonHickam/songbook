@@ -3,7 +3,8 @@
 Public domain songs with chords, published as a website anyone can open on a phone, tablet or laptop.
 
 - **Read it:** the site (GitHub Pages) has every song, a key changer, a chords on/off switch, bigger/smaller text, and a printable page per song.
-- **Share it:** every song and folder has a QR code. Each folder also has a printable **QR sheet**.
+- **Share it:** every song and folder has a QR code.
+- **Print it:** each folder has a **Print all songs** page that prints every song in the folder, one song per page.
 - **Add a song:** see [CONTRIBUTING.md](CONTRIBUTING.md). Public domain songs only.
 
 ## How it works
