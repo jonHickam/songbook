@@ -1,0 +1,179 @@
+// Builds the static site into dist/. SITE_URL is the public address, used for QR codes and links.
+import fs from 'node:fs';
+import path from 'node:path';
+import QRCode from 'qrcode';
+import { parseSong, parseFrontMatter, renderSongBody, esc } from '../lib/song.js';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const SONGS = path.join(ROOT, 'songs');
+const DIST = path.join(ROOT, 'dist');
+const SITE_URL = (process.env.SITE_URL || 'http://localhost:8080').replace(/\/$/, '');
+const BASE = new URL(SITE_URL + '/').pathname; // e.g. "/songbook/"
+const SITE_NAME = process.env.SITE_NAME || 'Sing-Along Songbook';
+const REPO_URL = process.env.REPO_URL
+  || (process.env.GITHUB_REPOSITORY ? `https://github.com/${process.env.GITHUB_REPOSITORY}` : '');
+
+const url = (p) => SITE_URL + '/' + p;
+const href = (p) => BASE + p;
+
+async function qr(target) {
+  return QRCode.toString(target, { type: 'svg', margin: 1, errorCorrectionLevel: 'M' });
+}
+
+function page({ title, body, crumbs = [], script = '' }) {
+  const nav = [`<a href="${href('')}">${esc(SITE_NAME)}</a>`, ...crumbs].join(' <span>›</span> ');
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} · ${esc(SITE_NAME)}</title>
+<link rel="stylesheet" href="${href('assets/style.css')}">
+</head>
+<body>
+<header class="top"><nav>${nav}</nav></header>
+<main>
+${body}
+</main>
+<footer>Public domain songs. ${REPO_URL ? `Want to add one? See <a href="${REPO_URL}/blob/main/CONTRIBUTING.md">how to contribute</a>.` : 'Want to add one? See CONTRIBUTING.md in the repo.'}</footer>
+${script}
+</body>
+</html>`;
+}
+
+function write(rel, html) {
+  const file = path.join(DIST, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, html);
+}
+
+function loadFolders() {
+  return fs.readdirSync(SONGS, { withFileTypes: true })
+    .filter((d) => d.isDirectory())
+    .map((d) => {
+      const dir = path.join(SONGS, d.name);
+      const folderFile = path.join(dir, '_folder.md');
+      const fm = fs.existsSync(folderFile) ? parseFrontMatter(fs.readFileSync(folderFile, 'utf8')) : { meta: {}, body: '' };
+      const songs = fs.readdirSync(dir)
+        .filter((f) => f.endsWith('.md') && !f.startsWith('_'))
+        .map((f) => {
+          const song = parseSong(fs.readFileSync(path.join(dir, f), 'utf8'));
+          return { slug: f.replace(/\.md$/, ''), ...song };
+        })
+        .sort((a, b) => (Number(a.meta.order) || 999) - (Number(b.meta.order) || 999) || a.meta.title.localeCompare(b.meta.title));
+      return {
+        slug: d.name,
+        title: fm.meta.title || d.name,
+        description: fm.meta.description || fm.body.trim(),
+        order: Number(fm.meta.order) || 999,
+        songs,
+      };
+    })
+    .sort((a, b) => a.order - b.order || a.title.localeCompare(b.title));
+}
+
+async function build() {
+  fs.rmSync(DIST, { recursive: true, force: true });
+  fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
+  for (const f of fs.readdirSync(path.join(ROOT, 'site'))) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(DIST, 'assets', f));
+  fs.copyFileSync(path.join(ROOT, 'lib', 'chords.js'), path.join(DIST, 'assets', 'chords.js'));
+
+  const folders = loadFolders();
+  const searchIndex = [];
+
+  for (const folder of folders) {
+    const folderPath = `${folder.slug}/`;
+    for (const song of folder.songs) {
+      const songPath = `${folder.slug}/${song.slug}/`;
+      const m = song.meta;
+      searchIndex.push({ title: m.title, folder: folder.title, href: href(songPath) });
+      const facts = [m.author && `By ${esc(m.author)}`, m.year && esc(m.year), m.style && esc(m.style)].filter(Boolean).join(' · ');
+      const copyright = m.copyright ? `<p class="copyright">${esc(m.copyright)}</p>` : '';
+      const body = `
+<article class="song" data-key="${esc(m.key)}" data-id="${esc(songPath)}">
+  <div class="song-head">
+    <div>
+      <h1>${esc(m.title)}</h1>
+      ${facts ? `<p class="facts">${facts}</p>` : ''}
+      ${copyright}
+    </div>
+    <figure class="qr">${await qr(url(songPath))}<figcaption>Scan to open this song</figcaption></figure>
+  </div>
+  <div class="toolbar" role="toolbar" aria-label="Song controls">
+    <span class="group"><span class="label">Key</span>
+      <button type="button" data-act="down" aria-label="Transpose down a half step">−</button>
+      <strong class="key" aria-live="polite">${esc(m.key)}</strong>
+      <button type="button" data-act="up" aria-label="Transpose up a half step">+</button>
+      <button type="button" data-act="reset" class="link">Original</button>
+    </span>
+    <span class="group">
+      <label><input type="checkbox" data-act="chords" checked> Chords</label>
+    </span>
+    <span class="group"><span class="label">Text</span>
+      <button type="button" data-act="smaller" aria-label="Smaller text">A−</button>
+      <button type="button" data-act="bigger" aria-label="Larger text">A+</button>
+    </span>
+    <button type="button" data-act="print">Print</button>
+  </div>
+  <div class="sheet">
+${renderSongBody(song)}
+  </div>
+</article>`;
+      write(songPath + 'index.html', page({
+        title: m.title,
+        crumbs: [`<a href="${href(folderPath)}">${esc(folder.title)}</a>`],
+        body,
+        script: `<script type="module" src="${href('assets/song.js')}"></script>`,
+      }));
+    }
+
+    const list = folder.songs.map((s) => `<li><a href="${href(`${folder.slug}/${s.slug}/`)}">${esc(s.meta.title)}</a> <span class="key-tag">${esc(s.meta.key)}</span></li>`).join('\n');
+    write(folderPath + 'index.html', page({
+      title: folder.title,
+      body: `
+<div class="song-head">
+  <div>
+    <h1>${esc(folder.title)}</h1>
+    ${folder.description ? `<p class="facts">${esc(folder.description)}</p>` : ''}
+    <p><a href="${href(folderPath + 'qr-sheet/')}">Printable QR sheet for this folder</a></p>
+  </div>
+  <figure class="qr">${await qr(url(folderPath))}<figcaption>Scan to open this folder</figcaption></figure>
+</div>
+<ol class="song-list">${list}</ol>`,
+    }));
+
+    const cards = [];
+    for (const s of folder.songs) {
+      cards.push(`<figure class="qr-card">${await qr(url(`${folder.slug}/${s.slug}/`))}<figcaption>${esc(s.meta.title)}</figcaption></figure>`);
+    }
+    write(folderPath + 'qr-sheet/index.html', page({
+      title: `${folder.title} QR codes`,
+      crumbs: [`<a href="${href(folderPath)}">${esc(folder.title)}</a>`],
+      body: `<h1>${esc(folder.title)}</h1><p class="facts noprint">Print this page and cut out the codes. Each one opens its song.</p><div class="qr-grid">${cards.join('\n')}</div>`,
+    }));
+  }
+
+  const folderCards = folders.map((f) => `<li><a href="${href(f.slug + '/')}"><strong>${esc(f.title)}</strong><span>${f.songs.length} songs</span></a></li>`).join('\n');
+  write('index.html', page({
+    title: 'Home',
+    body: `
+<div class="song-head">
+  <div>
+    <h1>${esc(SITE_NAME)}</h1>
+    <p class="facts">Lyrics and chords for singing together. Pick a folder, or search every song.</p>
+  </div>
+  <figure class="qr">${await qr(url(''))}<figcaption>Scan to open the songbook</figcaption></figure>
+</div>
+<input type="search" id="search" placeholder="Search songs" aria-label="Search songs">
+<ul id="results" class="song-list" hidden></ul>
+<ul class="folders">${folderCards}</ul>`,
+    script: `<script type="module" src="${href('assets/search.js')}"></script>`,
+  }));
+  write('assets/songs.json', JSON.stringify(searchIndex));
+  fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
+
+  const total = folders.reduce((n, f) => n + f.songs.length, 0);
+  console.log(`Built ${total} songs in ${folders.length} folder(s) → dist/  (SITE_URL=${SITE_URL})`);
+}
+
+build();

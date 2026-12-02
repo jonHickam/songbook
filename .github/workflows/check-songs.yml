@@ -1,0 +1,26 @@
+name: Check song format
+
+on:
+  pull_request:
+    paths: ['songs/**']
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Check changed songs
+        run: |
+          files=$(git diff --name-only --diff-filter=AM origin/${{ github.base_ref }}...HEAD -- 'songs/*.md' 'songs/**/*.md')
+          if [ -z "$files" ]; then echo "No song files changed."; exit 0; fi
+          node scripts/check.js $files

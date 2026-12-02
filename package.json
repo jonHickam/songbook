@@ -1,0 +1,19 @@
+{
+  "name": "songbook",
+  "private": true,
+  "type": "module",
+  "description": "Public domain song lyrics and chords, published as a website.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/check.js",
+    "serve": "node scripts/serve.js",
+    "dev": "node scripts/build.js && node scripts/serve.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=20.11"
+  }
+}
