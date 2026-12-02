@@ -87,7 +87,7 @@ async function build() {
       const songPath = `${folder.slug}/${song.slug}/`;
       const m = song.meta;
       searchIndex.push({ title: m.title, folder: folder.title, href: href(songPath) });
-      const facts = [m.author && `By ${esc(m.author)}`, m.year && esc(m.year), m.style && esc(m.style)].filter(Boolean).join(' · ');
+      const facts = [m.author && (/^(traditional|anonymous|unknown)\b/i.test(m.author) ? esc(m.author) : `By ${esc(m.author)}`), m.year && esc(m.year), m.style && esc(m.style)].filter(Boolean).join(' · ');
       const copyright = m.copyright ? `<p class="copyright">${esc(m.copyright)}</p>` : '';
       const body = `
 <article class="song" data-key="${esc(m.key)}" data-id="${esc(songPath)}">
