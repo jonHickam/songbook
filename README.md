@@ -5,6 +5,7 @@ Public domain songs with chords, published as a website anyone can open on a pho
 - **Read it:** the site (GitHub Pages) has every song, a key changer, a chords on/off switch, bigger/smaller text, and a printable page per song.
 - **Share it:** every song and folder has a QR code.
 - **Print it:** each folder has a **Print all songs** page that prints every song in the folder, one song per page.
+- **Download it:** every song and every folder has a ready-made PDF, made automatically each time the site publishes.
 - **Add a song:** see [CONTRIBUTING.md](CONTRIBUTING.md). Public domain songs only.
 
 ## How it works
@@ -14,6 +15,7 @@ songs/<folder>/<song>.md   Songs: Markdown with [C] chords inline
 lib/                       Chord parsing and transposing (shared by the site, the build and the check)
 site/                      CSS and browser scripts
 scripts/build.js           Builds the static site into dist/
+scripts/pdf.js             Prints each song and folder to PDF with headless Chrome (runs when the site publishes)
 scripts/check.js           Format check (runs on every pull request)
 scripts/research.js        AI public domain research comment (runs on every pull request)
 .github/workflows/         Publish, check and research workflows

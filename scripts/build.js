@@ -10,6 +10,8 @@ const DIST = path.join(ROOT, 'dist');
 const SITE_URL = (process.env.SITE_URL || 'http://localhost:8080').replace(/\/$/, '');
 const BASE = new URL(SITE_URL + '/').pathname; // e.g. "/songbook/"
 const SITE_NAME = process.env.SITE_NAME || 'Sing-Along Songbook';
+// PDF_LINKS=1 adds "Download PDF" links and writes dist/pdf-jobs.json for scripts/pdf.js.
+const PDF_LINKS = process.env.PDF_LINKS === '1';
 const REPO_URL = process.env.REPO_URL
   || (process.env.GITHUB_REPOSITORY ? `https://github.com/${process.env.GITHUB_REPOSITORY}` : '');
 
@@ -80,6 +82,7 @@ async function build() {
 
   const folders = loadFolders();
   const searchIndex = [];
+  const pdfJobs = [];
 
   for (const folder of folders) {
     const folderPath = `${folder.slug}/`;
@@ -116,12 +119,14 @@ async function build() {
       <button type="button" data-act="smaller" aria-label="Smaller text">A−</button>
       <button type="button" data-act="bigger" aria-label="Larger text">A+</button>
     </span>
-    <button type="button" data-act="print">Print</button>
+    <button type="button" data-act="print">Print</button>${PDF_LINKS ? `
+    <a href="${song.slug}.pdf" download>Download PDF</a>` : ''}
   </div>
   <div class="sheet">
 ${renderSongBody(song)}
   </div>
 </article>`;
+      pdfJobs.push({ page: songPath, out: `${songPath}${song.slug}.pdf` });
       write(songPath + 'index.html', page({
         title: m.title,
         crumbs: [`<a href="${href(folderPath)}">${esc(folder.title)}</a>`],
@@ -138,13 +143,14 @@ ${renderSongBody(song)}
   <div>
     <h1>${esc(folder.title)}</h1>
     ${folder.description ? `<p class="facts">${esc(folder.description)}</p>` : ''}
-    <p><a href="${href(folderPath + 'print/')}">Print all songs</a> <span class="facts">(each song on its own page)</span></p>
+    <p><a href="${href(folderPath + 'print/')}">Print all songs</a> <span class="facts">(each song on its own page)</span>${PDF_LINKS ? ` · <a href="${folder.slug}.pdf" download>Download all as PDF</a>` : ''}</p>
   </div>
   <figure class="qr">${await qr(url(folderPath))}<figcaption>Scan to open this folder</figcaption></figure>
 </div>
 <ol class="song-list">${list}</ol>`,
     }));
 
+    pdfJobs.push({ page: folderPath + 'print/', out: `${folderPath}${folder.slug}.pdf` });
     write(folderPath + 'print/index.html', page({
       title: `${folder.title} (print)`,
       crumbs: [`<a href="${href(folderPath)}">${esc(folder.title)}</a>`],
@@ -180,6 +186,7 @@ document.getElementById('print-chords').addEventListener('change', (e) => docume
   }));
   write('assets/songs.json', JSON.stringify(searchIndex));
   fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
+  if (PDF_LINKS) fs.writeFileSync(path.join(DIST, 'pdf-jobs.json'), JSON.stringify(pdfJobs));
 
   const total = folders.reduce((n, f) => n + f.songs.length, 0);
   console.log(`Built ${total} songs in ${folders.length} folder(s) → dist/  (SITE_URL=${SITE_URL})`);

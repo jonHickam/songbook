@@ -61,6 +61,7 @@ input[type=search] { width: 100%; padding: 10px 12px; font: inherit; border: 1px
 .toolbar button.link { border: none; background: none; color: var(--accent); min-width: 0; padding: 0 4px; }
 .toolbar .key { min-width: 2.4em; text-align: center; color: var(--chord); font-size: 1.1rem; }
 .toolbar label { font-size: 15px; cursor: pointer; }
+.toolbar a { font-size: 15px; }
 
 /* Song sheet: chords sit above the syllable they belong to */
 .sheet { font-size: calc(1.1rem * var(--song-scale)); }
