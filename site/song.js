@@ -16,6 +16,16 @@ function save(state) {
 
 const state = { shift: 0, size: 1, chords: true, ...load() };
 
+// Font choice applies to every song, so it is stored once for the whole site.
+const FONT_KEY = 'songbook:font';
+let font = 'typewriter';
+try { font = localStorage.getItem(FONT_KEY) === 'narrow' ? 'narrow' : 'typewriter'; } catch { /* storage unavailable */ }
+function renderFont() {
+  song.classList.toggle('font-narrow', font === 'narrow');
+  for (const b of song.querySelectorAll('[data-act="font"]')) b.setAttribute('aria-pressed', String(b.dataset.font === font));
+  try { localStorage.setItem(FONT_KEY, font); } catch { /* storage unavailable */ }
+}
+
 function render() {
   const key = transposeKey(originalKey, state.shift);
   keyLabel.textContent = key;
@@ -35,8 +45,10 @@ song.querySelector('.toolbar').addEventListener('click', (e) => {
   else if (act === 'bigger') state.size = Math.min(2, +(state.size + 0.1).toFixed(1));
   else if (act === 'smaller') state.size = Math.max(0.7, +(state.size - 0.1).toFixed(1));
   else if (act === 'print') { window.print(); return; }
+  else if (act === 'font') { font = e.target.closest('[data-font]').dataset.font; renderFont(); return; }
   else return;
   render();
 });
 
 render();
+renderFont();

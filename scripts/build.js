@@ -79,6 +79,14 @@ async function build() {
   fs.mkdirSync(path.join(DIST, 'assets'), { recursive: true });
   for (const f of fs.readdirSync(path.join(ROOT, 'site'))) fs.copyFileSync(path.join(ROOT, 'site', f), path.join(DIST, 'assets', f));
   fs.copyFileSync(path.join(ROOT, 'lib', 'chords.js'), path.join(DIST, 'assets', 'chords.js'));
+  // Song sheet fonts (OFL-1.1), served from the site itself rather than a font CDN
+  fs.mkdirSync(path.join(DIST, 'assets', 'fonts'));
+  for (const name of ['courier-prime', 'roboto-condensed']) {
+    for (const weight of [400, 700]) {
+      const file = `${name}-latin-${weight}-normal.woff2`;
+      fs.copyFileSync(path.join(ROOT, 'node_modules', '@fontsource', name, 'files', file), path.join(DIST, 'assets', 'fonts', file));
+    }
+  }
 
   const folders = loadFolders();
   const searchIndex = [];
@@ -118,6 +126,10 @@ async function build() {
     <span class="group"><span class="label">Text</span>
       <button type="button" data-act="smaller" aria-label="Smaller text">A−</button>
       <button type="button" data-act="bigger" aria-label="Larger text">A+</button>
+    </span>
+    <span class="group font-choice" role="group" aria-label="Font"><span class="label">Font</span>
+      <button type="button" data-act="font" data-font="typewriter" aria-pressed="true">Typewriter</button>
+      <button type="button" data-act="font" data-font="narrow" aria-pressed="false">Narrow</button>
     </span>
     <button type="button" data-act="print">Print</button>${PDF_LINKS ? `
     <a href="${song.slug}.pdf" download>Download PDF</a>` : ''}

@@ -22,6 +22,11 @@
   }
 }
 
+@font-face { font-family: "Courier Prime"; font-weight: 400; font-display: swap; src: url(fonts/courier-prime-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Courier Prime"; font-weight: 700; font-display: swap; src: url(fonts/courier-prime-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Roboto Condensed"; font-weight: 400; font-display: swap; src: url(fonts/roboto-condensed-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Roboto Condensed"; font-weight: 700; font-display: swap; src: url(fonts/roboto-condensed-latin-700-normal.woff2) format("woff2"); }
+
 * { box-sizing: border-box; }
 body {
   margin: 0;
@@ -64,14 +69,17 @@ input[type=search] { width: 100%; padding: 10px 12px; font: inherit; border: 1px
 .toolbar a { font-size: 15px; }
 
 /* Song sheet: chords sit above the syllable they belong to */
-.sheet { font-size: calc(1.1rem * var(--song-scale)); }
+.sheet { font-size: calc(1.1rem * var(--song-scale)); font-family: "Courier Prime", "Courier New", monospace; }
+.font-narrow .sheet { font-family: "Roboto Condensed", "Arial Narrow", sans-serif-condensed, sans-serif; }
+.font-choice button { padding: 0 10px; }
+.font-choice button[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .notes { color: var(--muted); font-style: italic; margin-bottom: 8px; }
 .notes p { margin: 0; }
 .part h2 { font-size: 0.8em; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin: 1.2em 0 0.3em; }
 .line { display: flex; flex-wrap: wrap; align-items: flex-end; min-height: 1.5em; }
 .lyric-only { display: block; }
 .seg { display: inline-flex; flex-direction: column; white-space: pre; }
-.ch { color: var(--chord); font-weight: 650; font-size: 0.9em; min-height: 1.3em; padding-right: 0.35em; }
+.ch { color: var(--chord); font-weight: 700; font-size: 0.9em; min-height: 1.3em; padding-right: 0.35em; }
 .ly { white-space: pre; }
 .chord-only .seg { flex-direction: row; align-items: baseline; }
 .chord-only .ly { color: var(--muted); }
