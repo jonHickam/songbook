@@ -3,7 +3,6 @@ title: "The Coasts of High Barbary"
 key: Em
 author: "Traditional, collected by Cecil J. Sharp"
 year: 1916
-order: 7
 style: "Forebitter"
 ---
 

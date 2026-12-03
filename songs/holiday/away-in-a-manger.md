@@ -1,7 +1,6 @@
 ---
 title: "Away in a Manger"
 key: F
-order: 10
 style: "Traditional Carol"
 ---
 

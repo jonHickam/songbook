@@ -1,7 +1,6 @@
 ---
 title: "Angels We Have Heard on High"
 key: F
-order: 11
 style: "Traditional Carol"
 ---
 

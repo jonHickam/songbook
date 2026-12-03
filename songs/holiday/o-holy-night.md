@@ -1,7 +1,6 @@
 ---
 title: "O Holy Night"
 key: C
-order: 6
 style: "Traditional Hymn"
 ---
 

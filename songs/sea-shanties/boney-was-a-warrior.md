@@ -2,7 +2,6 @@
 title: "Boney Was a Warrior"
 key: G
 author: "Traditional"
-order: 8
 style: "Halyard Shanty"
 ---
 

@@ -1,7 +1,6 @@
 ---
 title: "It Came Upon the Midnight Clear"
 key: G
-order: 13
 style: "Traditional Carol"
 ---
 

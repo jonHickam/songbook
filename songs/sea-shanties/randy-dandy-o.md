@@ -2,7 +2,6 @@
 title: "Randy Dandy-O"
 key: G
 author: "Traditional"
-order: 11
 style: "Capstan Shanty"
 ---
 

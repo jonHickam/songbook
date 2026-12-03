@@ -2,7 +2,6 @@
 title: "Clear the Track, Let the Bulgine Run"
 key: G
 author: "Traditional"
-order: 9
 style: "Capstan Shanty"
 ---
 

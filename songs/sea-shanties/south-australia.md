@@ -2,7 +2,6 @@
 title: "South Australia"
 key: G
 author: "Traditional"
-order: 4
 style: "Capstan Shanty"
 ---
 

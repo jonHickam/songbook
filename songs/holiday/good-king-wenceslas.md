@@ -1,7 +1,6 @@
 ---
 title: "Good King Wenceslas"
 key: G
-order: 18
 style: "Traditional Carol"
 ---
 

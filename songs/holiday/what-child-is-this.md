@@ -1,7 +1,6 @@
 ---
 title: "What Child Is This? (Greensleeves)"
 key: Em
-order: 16
 style: "Traditional Carol"
 ---
 

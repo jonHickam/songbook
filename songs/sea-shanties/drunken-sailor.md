@@ -2,7 +2,6 @@
 title: "Drunken Sailor"
 key: Dm
 author: "Traditional"
-order: 1
 style: "Stamp-and-Go Shanty"
 ---
 

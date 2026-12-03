@@ -1,7 +1,6 @@
 ---
 title: "God Rest Ye Merry, Gentlemen"
 key: Em
-order: 14
 style: "Traditional Carol"
 ---
 

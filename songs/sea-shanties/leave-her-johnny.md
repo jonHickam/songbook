@@ -2,7 +2,6 @@
 title: "Leave Her, Johnny"
 key: G
 author: "Traditional"
-order: 2
 style: "Pumping Shanty"
 ---
 

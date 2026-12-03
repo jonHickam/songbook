@@ -2,7 +2,6 @@
 title: "Shenandoah"
 key: D
 author: "Traditional"
-order: 6
 style: "Capstan Shanty"
 ---
 

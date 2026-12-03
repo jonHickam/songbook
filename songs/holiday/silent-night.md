@@ -1,7 +1,6 @@
 ---
 title: "Silent Night"
 key: C
-order: 2
 style: "Traditional Carol"
 ---
 

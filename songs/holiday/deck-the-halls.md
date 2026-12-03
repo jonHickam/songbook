@@ -1,7 +1,6 @@
 ---
 title: "Deck the Halls"
 key: F
-order: 4
 style: "Traditional Carol"
 ---
 

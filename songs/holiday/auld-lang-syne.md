@@ -1,7 +1,6 @@
 ---
 title: "Auld Lang Syne"
 key: F
-order: 20
 style: "New Year's Classic"
 ---
 

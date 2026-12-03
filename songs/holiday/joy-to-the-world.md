@@ -1,7 +1,6 @@
 ---
 title: "Joy to the World"
 key: D
-order: 5
 style: "Traditional Hymn"
 ---
 

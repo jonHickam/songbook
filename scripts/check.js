@@ -40,7 +40,7 @@ for (const file of files) {
   if (!meta.key) err(1, 'Missing required header "key"');
   else if (!isValidKey(meta.key)) err(1, `Key "${meta.key}" isn't a key. Use a note name, plus "m" for minor: G, Bb, F#m`);
   if (meta.year && !/^\d{3,4}$/.test(meta.year)) err(1, `Year "${meta.year}" should be a number, e.g. 1818`);
-  if (meta.order && !/^\d+$/.test(meta.order)) err(1, `Order "${meta.order}" should be a whole number`);
+  if (meta.order) err(1, 'Remove the "order" header. Songs are listed A–Z by title automatically.');
 
   body.split(/\r?\n/).forEach((line, i) => {
     const n = bodyStartLine + i;

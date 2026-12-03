@@ -1,7 +1,6 @@
 ---
 title: "We Three Kings of Orient Are"
 key: Em
-order: 15
 style: "Traditional Carol"
 ---
 

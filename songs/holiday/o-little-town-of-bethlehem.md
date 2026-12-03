@@ -1,7 +1,6 @@
 ---
 title: "O Little Town of Bethlehem"
 key: F
-order: 12
 style: "Traditional Hymn"
 ---
 

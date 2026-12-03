@@ -1,7 +1,6 @@
 ---
 title: "O Come, All Ye Faithful"
 key: G
-order: 9
 style: "Traditional Hymn"
 ---
 

@@ -1,7 +1,6 @@
 ---
 title: "Hark! The Herald Angels Sing"
 key: G
-order: 7
 style: "Traditional Hymn"
 ---
 

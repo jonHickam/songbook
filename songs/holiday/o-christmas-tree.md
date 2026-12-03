@@ -1,7 +1,6 @@
 ---
 title: "O Christmas Tree (O Tannenbaum)"
 key: F
-order: 17
 style: "Traditional Folk"
 ---
 

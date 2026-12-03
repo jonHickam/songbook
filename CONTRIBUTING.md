@@ -32,7 +32,6 @@ Only `title` and `key` are required. The rest is optional, but `author`, `year` 
 | `year` | `1818` | First published |
 | `source` | a URL | Where the public domain text came from |
 | `capo` | `2` | |
-| `order` | `3` | Position within the folder (otherwise alphabetical) |
 | `style` | `"Traditional Hymn"` | Shown under the title |
 
 ## 2. Chord rules
@@ -76,3 +75,5 @@ description: "Old-time and bluegrass standards."
 order: 2
 ---
 ```
+
+Songs in a folder are always listed A–Z by title; you don't set their order. `order` here sets where the folder appears on the home page.

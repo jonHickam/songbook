@@ -2,7 +2,6 @@
 title: "Nelson's Blood (Roll the Old Chariot)"
 key: Am
 author: "Traditional"
-order: 10
 style: "Capstan Shanty"
 ---
 

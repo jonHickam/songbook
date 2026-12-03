@@ -1,7 +1,6 @@
 ---
 title: "Up on the Housetop"
 key: C
-order: 19
 style: "Traditional Classic"
 ---
 

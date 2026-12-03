@@ -2,7 +2,6 @@
 title: "Oh My Son John"
 key: G
 author: "Traditional"
-order: 12
 style: "Forebitter"
 ---
 

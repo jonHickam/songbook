@@ -2,7 +2,6 @@
 title: "Blow the Man Down"
 key: G
 author: "Traditional"
-order: 5
 style: "Halyard Shanty"
 ---
 

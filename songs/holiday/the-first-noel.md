@@ -1,7 +1,6 @@
 ---
 title: "The First Noel"
 key: D
-order: 8
 style: "Traditional Carol"
 ---
 

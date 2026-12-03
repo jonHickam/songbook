@@ -2,7 +2,6 @@
 title: "Haul Away, Joe"
 key: D
 author: "Traditional"
-order: 3
 style: "Short-Drag Shanty"
 ---
 

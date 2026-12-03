@@ -1,7 +1,6 @@
 ---
 title: "Jingle Bells"
 key: G
-order: 1
 style: "Traditional Classic"
 ---
 

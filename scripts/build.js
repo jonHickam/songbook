@@ -62,7 +62,7 @@ function loadFolders() {
           const song = parseSong(fs.readFileSync(path.join(dir, f), 'utf8'));
           return { slug: f.replace(/\.md$/, ''), ...song };
         })
-        .sort((a, b) => (Number(a.meta.order) || 999) - (Number(b.meta.order) || 999) || a.meta.title.localeCompare(b.meta.title));
+        .sort((a, b) => a.meta.title.localeCompare(b.meta.title, 'en', { sensitivity: 'base', numeric: true })); // always A–Z by title
       return {
         slug: d.name,
         title: fm.meta.title || d.name,

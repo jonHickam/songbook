@@ -1,7 +1,6 @@
 ---
 title: "We Wish You a Merry Christmas"
 key: G
-order: 3
 style: "Traditional Carol"
 ---
 
