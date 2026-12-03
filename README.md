@@ -36,3 +36,7 @@ npm run check    # check every song's format
 1. **Settings → Pages → Source:** choose **GitHub Actions**. Every push to `main` republishes the site.
 2. **Settings → Secrets and variables → Actions:** add `ANTHROPIC_API_KEY` to turn on the research comments. Without it, everything else still works.
 3. Optional: protect `main` and require the **Check song format** check.
+
+## License
+
+The code is open source under the [MIT License](LICENSE). The songs are public domain.
