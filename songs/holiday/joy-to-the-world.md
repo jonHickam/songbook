@@ -1,16 +1,16 @@
 ---
 title: "Joy to the World"
-key: D
+key: A
 style: "Traditional Hymn"
 ---
 
 ## Verse 1
-[D]Joy to the [A7]world, the [D]Lord is come!
-Let [G]earth [A7]receive [D]her King;
-Let [D]every heart prepare Him room,
-And [D]heaven and nature sing,
-And [A7]heaven and nature sing,
-And [D]heaven, [G]and [D]heaven, [A7]and [D]nature sing.
+[A]Joy to the [E7]world, the [A]Lord is come!
+Let [D]earth [E7]receive [A]her King;
+Let [A]every heart prepare Him room,
+And [A]heaven and nature sing,
+And [E7]heaven and nature sing,
+And [A]heaven, [D]and [A]heaven, [E7]and [A]nature sing.
 
 ## Verse 2
 Joy to the earth, the Savior reigns!
