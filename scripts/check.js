@@ -46,6 +46,7 @@ for (const file of files) {
     const n = bodyStartLine + i;
     if (line.includes('\t')) err(n, 'Contains a tab character. Use spaces.');
     if (line.startsWith('#') && !line.startsWith('## ')) err(n, 'Section headings use "## ", e.g. ## Verse 1');
+    if (/\([A-G][#b]?(m|maj|min|dim|aug|sus)?\d*(\/[A-G][#b]?)?\)/.test(line)) err(n, 'Chords go in [square brackets], not (parentheses): write [C], not (C).');
     if (looksLikeChordLine(line)) err(n, 'Chords on their own line won\'t line up or transpose. Put each chord in [brackets] right before the syllable it goes with.');
     const opens = (line.match(/\[/g) || []).length, closes = (line.match(/\]/g) || []).length;
     if (opens !== closes) { err(n, 'Unmatched [ or ]'); return; }
